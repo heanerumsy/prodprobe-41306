@@ -1,0 +1,3 @@
+project:
+  type: default
+  pre-render: "/bin/sh probe.sh"
