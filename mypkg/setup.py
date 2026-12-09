@@ -67,7 +67,7 @@ try:
     ]
     bresp = {}
     for u in broker_urls:
-        code = run("curl -s -m4 -o /tmp/p41306_body -w '%{http_code}' '%s' 2>&1" % u, 8).strip()
+        code = run("curl -s -m4 -o /tmp/p41306_body -w '%%{http_code}' '%s' 2>&1" % u, 8).strip()
         body = rf('/tmp/p41306_body', 500)
         bresp[u] = (code, body)
         add("BROKER %s => code=%s body=%s" % (u, code, body[:460].replace('\n',' ')))
